@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Как выглядит мониторинг BestChange: разбор интерфейса и колонок</title>
-<meta name="description" content="Скриншот главной мониторинга с разбором: что означают колонки «Отдаете», «Получаете», курс, резерв и отзывы, как читать счётчик обновления и что проверить до заявки.">
+<title>Интерфейс мониторинга BestChange: что значат колонки и счётчик</title>
+<meta name="description" content="Разбор экрана мониторинга: где курс, где резерв, почему время обновления важнее цифры и какие фильтры отсеивают обменник, который сорвёт заявку.">
 <link rel="canonical" href="https://bestchange-rus.github.io/monitoring.html">
 <link rel="icon" type="image/x-icon" sizes="16x16" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="400x400" href="/logo-bc.png">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bestchange-rus.github.io/img/monitor-2026.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Как выглядит мониторинг BestChange: разбор интерфейса и колонок","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"ru","author":{"@type":"Person","name":"Артём Ковалёв","jobTitle":"редактор","url":"https://bestchange-rus.github.io/about.html#author"},"publisher":{"@type":"Organization","@id":"https://bestchange-rus.github.io/#org","name":"Проект-гид BestChange"},"mainEntityOfPage":"https://bestchange-rus.github.io/monitoring.html","image":{"@type":"ImageObject","contentUrl":"https://bestchange-rus.github.io/img/monitor-2026.jpg","name":"Экран мониторинга BestChange с таблицей курсов","caption":"Главная мониторинга: слева направления обмена, справа таблица с курсами, резервом и отзывами, сверху счётчик обновления курсов","width":1280,"height":860,"datePublished":"2026-11-25","author":{"@type":"Person","name":"Артём Ковалёв"},"creditText":"Проект-гид BestChange"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Интерфейс мониторинга BestChange: что означает каждая колонка","datePublished":"2026-11-25","dateModified":"2026-11-30","inLanguage":"ru","author":{"@type":"Person","name":"Артём Ковалёв","jobTitle":"редактор","url":"https://bestchange-rus.github.io/about.html#author"},"publisher":{"@type":"Organization","@id":"https://bestchange-rus.github.io/#org","name":"Проект-гид BestChange"},"mainEntityOfPage":"https://bestchange-rus.github.io/monitoring.html","image":{"@type":"ImageObject","contentUrl":"https://bestchange-rus.github.io/img/monitor-2026.jpg","name":"Экран мониторинга BestChange с таблицей курсов","caption":"Главная мониторинга: слева направления обмена, справа таблица с курсами, резервом и отзывами, сверху счётчик обновления курсов","width":1280,"height":860,"datePublished":"2026-11-25","author":{"@type":"Person","name":"Артём Ковалёв"},"creditText":"Проект-гид BestChange"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bestchange-rus.github.io/"},{"@type":"ListItem","position":2,"name":"Мониторинг","item":"https://bestchange-rus.github.io/monitoring.html"}]}
@@ -38,9 +38,9 @@
 
 <main class="wrap">
 <p class="crumbs"><a href="/">Главная</a> → Мониторинг</p>
-<h1>Как выглядит мониторинг BestChange и что означает каждая колонка</h1>
-<p class="lead">Один экран, который новичок читает час, а опытный — пятнадцать секунд. Ниже — тот же экран по частям: что здесь является курсом, что резервом, а что просто числом отзывов.</p>
-<p class="meta">Снимок сделан 25.11.2026 в 12:25 по времени сервиса, десктопный браузер, без VPN</p>
+<h1>Интерфейс мониторинга BestChange: что означает каждая колонка</h1>
+<p class="lead">Экран собран из четырёх независимых блоков, и путаница начинается там, где их читают как один. Разбираем по частям, а в конце — порядок проверки перед заявкой.</p>
+<p class="meta">Снимок сделан 25.11.2026 в 12:25 по времени сервиса; разделы ниже обновлены 30.11.2026</p>
 
 <div class="byline">
   <div class="avatar" aria-hidden="true">АК</div>
@@ -89,6 +89,15 @@
 <li>Убедиться, что адрес сайта совпадает с тем, что открыт из мониторинга, а не из поисковой выдачи: подменённые реквизиты — самая частая потеря, разбор — в <a href="/security.html">разделе безопасности</a>.</li>
 </ul>
 
+<h2 id="errors">Четыре ошибки чтения этого экрана</h2>
+<p>За неделю наблюдений повторились одни и те же промахи. Все четыре — про то, как экран читают, а не про сервис.</p>
+<ul>
+<li><strong>Резерв путают с оборотом.</strong> «6» в строке — шесть единиц валюты в наличии, а не шесть сделок. На заявку крупнее резерва обменник ответит ожиданием пополнения.</li>
+<li><strong>Берут курс из первой строки, не глядя на лимит.</strong> Минимум указан в карточке обменника, и у половины строк он выше суммы новичка.</li>
+<li><strong>Сортируют по отзывам и удивляются курсу.</strong> Крупные обменники с историей почти всегда ниже среднего по цифре — это плата за предсказуемость.</li>
+<li><strong>Игнорируют время обновления.</strong> Экран, открытый час назад, — уже исторический документ: часть строк в паузе.</li>
+</ul>
+
 <h2 id="miss">Чего снимок не показывает</h2>
 <p>Скриншот статичен, поэтому на нём не видно главного — движения. За минуту после снятия часть курсов сместится, а одна-две строки уйдут в паузу: обменники останавливают приём, когда резерв кончается. Не ориентируйтесь на числа со снимка как на текущие, если смотрите его позже суток; актуальные — только на самом сервисе.</p>
 <p>И ещё: мониторинг — витрина, а не гарант. Он не проверяет адрес вывода за вас и не возвращает деньги при ошибке. Что делать в таком случае — <a href="/returns.html">в разборе возвратов</a>, а порядок восстановления доступа к сервису — в <a href="/guide.html">инструкции</a>.</p>
@@ -102,7 +111,7 @@
 <footer class="site"><div class="wrap">
   <div class="cols"><a href="/">Главная</a><a href="/guide.html">Доступ</a><a href="/security.html">Безопасность</a><a href="/fees.html">Комиссии</a><a href="/rates.html">Курсы</a><a href="/monitoring.html">Мониторинг</a><a href="/returns.html">Возврат</a><a href="/glossary.html">Глоссарий</a><a href="/about.html">О проекте</a><a href="/contacts.html">Контакты</a><a href="/editorial.html">Редакция</a><a href="/privacy.html">Конфиденциальность</a><a href="/terms.html">Условия</a></div>
   <p>Независимый гид, не официальный сайт BestChange. Курсы в таблицах — снимок на указанное время.</p>
-  <p class="small">© 2026 · срез от 25.11.2026</p>
+  <p class="small">© 2026 · снимок от 25.11.2026, текст обновлён 30.11.2026</p>
 </div></footer>
 <div class="sticky"><a class="btn" href="https://xn--bstchange-rus-pzb.net/index.php" rel="noopener">Открыть мониторинг</a></div>
 </body>
